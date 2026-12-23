@@ -449,6 +449,13 @@ footer li { padding: 5px 0; }
   .steps li:not(:last-child)::after { left: 17px; top: 34px; }
   .signs li::before { top: 14px; width: 8px; height: 8px; }
 }
+@media (max-width: 385px) {
+  .brand img { width: 46px; }
+  .brand-name, :lang(te) .brand-name { font-size: 13.5px; }
+  .brand-name b, :lang(te) .brand-name b { font-size: 20px; }
+  .site-header > .wrap { gap: 0 8px; }
+  .call-bar .button { padding-inline: 10px; }
+}
 @media (max-width: 350px) {
   .brand img { width: 42px; }
   .brand-name, :lang(te) .brand-name { font-size: 13px; }

@@ -217,6 +217,31 @@ main:focus { outline: none; }
 .faq [open] .chevron { transform: rotate(180deg); }
 .faq details p { padding: 0 40px 20px 0; color: var(--muted); }
 
+/* Instagram, reviews, hospital photos */
+.insta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--navy); font-weight: 600; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+.insta .icon { color: var(--orange); margin-top: -4px; }
+.profile .actions { align-items: center; gap: 10px 24px; margin-top: 0; }
+.rating { display: flex; align-items: center; gap: 14px; margin: 14px 0 4px; }
+.rating b { color: var(--navy); font-size: 50px; font-weight: 700; line-height: 1; }
+.stars { width: 130px; fill: var(--orange); margin-top: -10px; }
+.reviews .button { margin-top: 24px; }
+.reviews figure { margin: 0; padding: 30px 32px 24px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.reviews figure + figure { margin-top: 16px; }
+.reviews blockquote { margin: 0; color: var(--navy); font-size: 26px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.reviews figcaption { margin-top: 14px; color: var(--muted); }
+.hero-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin: 36px 0 88px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.gallery a { display: block; color: var(--navy); font-weight: 600; text-decoration: none; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 10px; border-radius: var(--radius); }
+.gallery a:hover span { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+.viewer { width: min(1100px, 100vw - 24px); max-width: none; max-height: none; padding: 14px; border: 0; border-radius: var(--radius); }
+.viewer::backdrop { background: #0a2445d9; }
+.viewer img { width: 100%; height: min(70vh, 760px); object-fit: contain; }
+.viewer p { margin: 12px 0; color: var(--navy); font-weight: 600; text-align: center; }
+.viewer div { display: flex; justify-content: center; gap: 10px; }
+.viewer button { min-height: 46px; padding: 9px 18px 5px; border: 1px solid #8799ad; border-radius: 6px; background: #fff; color: var(--navy); font-weight: 600; }
+.viewer button:hover { background: var(--pale); }
+
 /* Inner pages */
 .page-head { background: var(--pale); padding-block: 26px 52px; }
 .crumbs { margin-bottom: 26px; font-size: 16px; }
@@ -279,6 +304,19 @@ footer li { padding: 5px 0; }
 :lang(te) .brand-name b { font-size: 26px; line-height: 1.5; letter-spacing: 0; }
 :lang(te) .dept b, :lang(te) .quick a, :lang(te) .tile { line-height: 1.4; }
 
+.header-book { white-space: nowrap; }
+@media (min-width: 1181px) and (max-width: 1440px) {
+  .site-header > .wrap { gap: 20px; }
+  .brand { gap: 9px; }
+  .brand img { width: 60px; }
+  .brand-name { font-size: 15.5px; }
+  .brand-name b { font-size: 25px; }
+  :lang(te) .brand-name { font-size: 14px; }
+  :lang(te) .brand-name b { font-size: 22px; }
+  #site-nav > ul { gap: 17px; }
+  #site-nav > ul > li > a { font-size: 16px; }
+  .header-book { padding-inline: 16px; font-size: 16px; }
+}
 @media (max-width: 1180px) {
   .site-header > .wrap { flex-wrap: wrap; gap: 0 12px; }
   .menu-button { display: flex; }
@@ -323,7 +361,9 @@ footer li { padding: 5px 0; }
   .hero .wrap, .dept-head .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .hero .wrap { padding-block: 28px 84px; }
   .hero-text, .dept-head .wrap > div { display: contents; }
-  .hero .building { order: 1; }
+  .hero .building, .hero-photo { order: 1; }
+  .hero-photo { margin: 18px 0 0; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 18px; }
   .hero .actions { order: 2; margin-top: 22px; }
   .hero .lead { order: 3; margin-top: 20px; }
   #site-nav { right: 20px; }
@@ -407,7 +447,14 @@ footer li { padding: 5px 0; }
   .profile > img { grid-area: 1 / 1 / 4 / 2; }
   .profile h2 { padding-top: 4px; }
   .profile .role { margin-top: 6px; }
-  .profile .areas, .profile .button { grid-column: 1 / -1; }
+  .profile .areas, .profile .actions { grid-column: 1 / -1; }
+  .insta { margin-inline: auto; }
+  .profile .insta { margin-inline: 0; }
+  .gallery { gap: 18px 12px; }
+  .reviews { gap: 28px; }
+  .reviews figure { padding: 22px 20px 16px; }
+  .reviews blockquote { font-size: 20px; }
+  .rating b { font-size: 40px; }
   .profile .areas { margin: 22px 0 24px; gap: 20px; }
   .landmark { display: none; }
   #site-nav { left: 0; right: 0; width: auto; }

@@ -69,6 +69,27 @@ if (heroCall && 'IntersectionObserver' in window) {
   }).observe(heroCall);
 }
 
+// Gallery: photos open larger on the same page. Without JavaScript the links open the image.
+const viewer = $('.viewer');
+if (viewer) {
+  const shots = $$('.gallery a');
+  let current = 0;
+  const show = i => {
+    current = (i + shots.length) % shots.length;
+    $('img', viewer).src = shots[current].href;
+    $('p', viewer).textContent = $('img', viewer).alt = $('span', shots[current]).textContent;
+  };
+  shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); show(i); viewer.showModal(); }));
+  viewer.addEventListener('click', e => {
+    if (e.target.dataset.step) show(current + Number(e.target.dataset.step));
+    else if (e.target === viewer || 'close' in e.target.dataset) viewer.close();
+  });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+}
+
 // Speciality tabs. Without JavaScript both panels simply show.
 const tabs = $$('[role=tab]');
 function selectTab(tab, focus) {

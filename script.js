@@ -69,6 +69,54 @@ if (heroCall && 'IntersectionObserver' in window) {
   }).observe(heroCall);
 }
 
+// Reviews: cards move along by themselves, and wait while someone is pointing at or focused on them.
+const track = $('.slides');
+if (track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cards = $$('figure', track);
+  const last = cards.length - 1; // a copy of the first card, so the loop has no visible jump
+  cards[last].hidden = false;
+  const left = i => cards[i].offsetLeft - cards[0].offsetLeft;
+  const current = () => cards.reduce((best, c, i) => Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft) ? i : best, 0);
+  let reading = false;
+  let timer;
+  const next = () => {
+    if (reading || document.hidden) return;
+    let i = current();
+    if (i === last) track.scrollTo({ left: i = 0, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => track.scrollTo({ left: left(i + 1), behavior: 'smooth' })));
+  };
+  const restart = () => { clearInterval(timer); timer = setInterval(next, 5000); };
+  restart();
+  track.addEventListener('pointerenter', e => { reading = e.pointerType === 'mouse'; });
+  track.addEventListener('pointerleave', () => { reading = false; });
+  track.addEventListener('focus', () => { reading = track.matches(':focus-visible'); });
+  track.addEventListener('blur', () => { reading = false; });
+  track.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+  track.addEventListener('touchend', restart, { passive: true });
+  track.addEventListener('touchcancel', restart, { passive: true });
+}
+
+// Gallery: photos open larger on the same page. Without JavaScript the links open the image.
+const viewer = $('.viewer');
+if (viewer) {
+  const shots = $$('.gallery a');
+  let current = 0;
+  const show = i => {
+    current = (i + shots.length) % shots.length;
+    $('img', viewer).src = shots[current].href;
+    $('p', viewer).textContent = $('img', viewer).alt = $('span', shots[current]).textContent;
+  };
+  shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); show(i); viewer.showModal(); }));
+  viewer.addEventListener('click', e => {
+    if (e.target.dataset.step) show(current + Number(e.target.dataset.step));
+    else if (e.target === viewer || 'close' in e.target.dataset) viewer.close();
+  });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+}
+
 // Speciality tabs. Without JavaScript both panels simply show.
 const tabs = $$('[role=tab]');
 function selectTab(tab, focus) {
